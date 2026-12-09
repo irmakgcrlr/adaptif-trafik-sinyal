@@ -2,6 +2,9 @@ name: adaptif-trafik
 
 services:
 
+  # ------------------------------------------------------------
+  # Kafka: veri akış hattı (KRaft modu, Zookeeper'sız)
+  # ------------------------------------------------------------
   kafka:
     image: apache/kafka:${KAFKA_SURUM}
     container_name: kafka
@@ -20,3 +23,31 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: ${KAFKA_PARTITION_SAYISI}
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+
+  # ------------------------------------------------------------
+  # kafka-init: kanalları oluşturur, işi bitince kapanır
+  # ------------------------------------------------------------
+  kafka-init:
+    image: apache/kafka:${KAFKA_SURUM}
+    container_name: kafka-init
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        for t in ${TOPIC_HAM} ${TOPIC_OZET} ${TOPIC_KOMUT} ${TOPIC_UYGULAMA}; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server ${KAFKA_IC_ADRES} \
+            --create --if-not-exists --topic "$$t" \
+            --partitions ${KAFKA_PARTITION_SAYISI} --replication-factor 1
+        done
+        echo "Kafka kanallari:"
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server ${KAFKA_IC_ADRES} --list
+    restart: "no"
