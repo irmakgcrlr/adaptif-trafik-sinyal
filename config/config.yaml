@@ -1,0 +1,8 @@
+# Kişi 1 (simülasyon) ayarları. Başka bir haritaya geçince sadece bu bölüm değişir.
+sumo:
+  ag_dosyasi: sumo/ag/akbelen.net.xml
+
+kavsaklar:
+  K1: "joinedS_cluster_1326767956_6153994798_6153994799_cluster_6153994803_8369600564_8369600565"  # Gözne Yolu / Rıfat Uslu (mezarlık köşesi), kuzey
+  K2: "joinedS_1224988899_1224988927_1289385055_364444576"  # Hüseyin Okan Merzeci Bulvarı, orta
+  K3: "cluster_6135319988_6135319989_6135319990_6135319991_#4more"  # 82002 / 80002 Sokak (OSM'de "208. Cadde"), güney
