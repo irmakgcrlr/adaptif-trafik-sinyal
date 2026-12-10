@@ -1,6 +1,6 @@
 <additional>
 
-    <!-- K2: Okan Merzeci - normal plan (iki yone esit sure) -->
+    <!-- K2: Okan Merzeci - normal plan -->
     <tlLogic id="joinedS_1224988899_1224988927_1289385055_364444576" type="static" programID="normal" offset="0">
         <phase duration="40" state="rrrGGGGGGrrrGGGrrrGGGrrr"/>
         <phase duration="5"  state="rrryyyyyyrrryyyrrryyyrrr"/>
@@ -15,60 +15,64 @@
         <phase duration="20" state="GGGrrrrrrGGGrrrGGGrrrGGG"/>
         <phase duration="5"  state="yyyrrrrrryyyrrryyyrrryyy"/>
     </tlLogic>
-     <!-- K2: Okan Merzeci - dogu-bati ncelikli plan -->
+
+    <!-- K2: Okan Merzeci - dogu-bati oncelikli plan -->
     <tlLogic id="joinedS_1224988899_1224988927_1289385055_364444576" type="static" programID="dogu_bati_oncelik" offset="0">
         <phase duration="20" state="rrrGGGGGGrrrGGGrrrGGGrrr"/>
         <phase duration="5"  state="rrryyyyyyrrryyyrrryyyrrr"/>
         <phase duration="60" state="GGGrrrrrrGGGrrrGGGrrrGGG"/>
         <phase duration="5"  state="yyyrrrrrryyyrrryyyrrryyy"/>
     </tlLogic>
-      <!-- K3: 82002/80002 Sokak - normal plan -->
+
+    <!-- K3: 82002/80002 Sokak - normal plan -->
     <tlLogic id="cluster_6135319988_6135319989_6135319990_6135319991_#4more" type="static" programID="normal" offset="0">
         <phase duration="40" state="rrrrGGGggrrrrGGGgg"/>
         <phase duration="5"  state="rrrryyyyyrrrryyyyy"/>
         <phase duration="40" state="GGggrrrrrGGggrrrrr"/>
         <phase duration="5"  state="yyyyrrrrryyyyrrrrr"/>
     </tlLogic>
-        <!-- K3: 82002/80002 Sokak - kuzey-guney oncelikli plan-->
-    <tlLogic id="cluster_6135319988_6135319989_6135319990_6135319991_#4more" type="static" programID="kuzey_guney_oncelik" offset ="0">
+
+    <!-- K3: 82002/80002 Sokak - kuzey-guney oncelikli plan -->
+    <tlLogic id="cluster_6135319988_6135319989_6135319990_6135319991_#4more" type="static" programID="kuzey_guney_oncelik" offset="0">
         <phase duration="20" state="rrrrGGGggrrrrGGGgg"/>
         <phase duration="5"  state="rrrryyyyyrrrryyyyy"/>
         <phase duration="60" state="GGggrrrrrGGggrrrrr"/>
         <phase duration="5"  state="yyyyrrrrryyyyrrrrr"/>
     </tlLogic>
-        <!-- K3: 82002/80002 Sokak - dogu-bati oncelikli plan -->
-    <tlLogic id="cluster_6135319988_6135319989_6135319990_6135319991_#4more" type="static" programID="dogu_bati_oncelik" offset ="0">
+
+    <!-- K3: 82002/80002 Sokak - dogu-bati oncelikli plan -->
+    <tlLogic id="cluster_6135319988_6135319989_6135319990_6135319991_#4more" type="static" programID="dogu_bati_oncelik" offset="0">
         <phase duration="60" state="rrrrGGGggrrrrGGGgg"/>
         <phase duration="5"  state="rrrryyyyyrrrryyyyy"/>
         <phase duration="20" state="GGggrrrrrGGggrrrrr"/>
         <phase duration="5"  state="yyyyrrrrryyyyrrrrr"/>
     </tlLogic>
-        <!-- K1: Gozne Yolu (mezarlik) - normal plan -->
-    <tlLogic id="joinedS_cluster_1326767956_6153994798_6153994799_cluster_6153994803_8369600564_8369600565" type="static" programID="normal" offset="0">
-        <phase duration="24" state="rrrGGGGrrrrrrrrrGGGG"/>
-        <phase duration="6"  state="rrryyyyrrrrrrrrryyyy"/>
-        <phase duration="24" state="GrrrrrrGGGGGGGrrrrrr"/>
-        <phase duration="6"  state="GrrrrrryyyyyyGrrrrrr"/>
-        <phase duration="24" state="GGGrrrrrrrrrrGGGrrrr"/>
-        <phase duration="6"  state="yyyrrrrrrrrrryyyrrrr"/>
+
+    <!-- K1: Gozne Yolu (mezarlik) - normal plan -->
+    <tlLogic id="cluster_1326767956_6153994798_6153994799_6153994803_#5more" type="static" programID="normal" offset="0">
+        <phase duration="40" state="GGggrrrrrGGggrrrr"/>
+        <phase duration="5"  state="yyyyrrrrryyyyrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrrr"/>
+        <phase duration="39" state="rrrrGGGggrrrrGGgg"/>
+        <phase duration="5"  state="rrrryyyyyrrrryyyy"/>
     </tlLogic>
-        <!-- K1: Gozne Yolu (mezarlik) - kuzey-guney oncelikli plan -->
-    <tlLogic id="joinedS_cluster_1326767956_6153994798_6153994799_cluster_6153994803_8369600564_8369600565" type="static" programID="kuzey_guney_oncelik" offset="0">
-        <phase duration="15" state="rrrGGGGrrrrrrrrrGGGG"/>
-        <phase duration="6"  state="rrryyyyrrrrrrrrryyyy"/>
-        <phase duration="42" state="GrrrrrrGGGGGGGrrrrrr"/>
-        <phase duration="6"  state="GrrrrrryyyyyyGrrrrrr"/>
-        <phase duration="15" state="GGGrrrrrrrrrrGGGrrrr"/>
-        <phase duration="6"  state="yyyrrrrrrrrrryyyrrrr"/>
+
+    <!-- K1: Gozne Yolu (mezarlik) - kuzey-guney oncelikli plan -->
+    <tlLogic id="cluster_1326767956_6153994798_6153994799_6153994803_#5more" type="static" programID="kuzey_guney_oncelik" offset="0">
+        <phase duration="20" state="GGggrrrrrGGggrrrr"/>
+        <phase duration="5"  state="yyyyrrrrryyyyrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrrr"/>
+        <phase duration="59" state="rrrrGGGggrrrrGGgg"/>
+        <phase duration="5"  state="rrrryyyyyrrrryyyy"/>
     </tlLogic>
 
     <!-- K1: Gozne Yolu (mezarlik) - dogu-bati oncelikli plan -->
-    <tlLogic id="joinedS_cluster_1326767956_6153994798_6153994799_cluster_6153994803_8369600564_8369600565" type="static" programID="dogu_bati_oncelik" offset="0">
-        <phase duration="30" state="rrrGGGGrrrrrrrrrGGGG"/>
-        <phase duration="6"  state="rrryyyyrrrrrrrrryyyy"/>
-        <phase duration="12" state="GrrrrrrGGGGGGGrrrrrr"/>
-        <phase duration="6"  state="GrrrrrryyyyyyGrrrrrr"/>
-        <phase duration="30" state="GGGrrrrrrrrrrGGGrrrr"/>
-        <phase duration="6"  state="yyyrrrrrrrrrryyyrrrr"/>
+    <tlLogic id="cluster_1326767956_6153994798_6153994799_6153994803_#5more" type="static" programID="dogu_bati_oncelik" offset="0">
+        <phase duration="60" state="GGggrrrrrGGggrrrr"/>
+        <phase duration="5"  state="yyyyrrrrryyyyrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrrr"/>
+        <phase duration="19" state="rrrrGGGggrrrrGGgg"/>
+        <phase duration="5"  state="rrrryyyyyrrrryyyy"/>
     </tlLogic>
+
 </additional>
