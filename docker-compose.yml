@@ -54,6 +54,7 @@ services:
 
   # ------------------------------------------------------------
   # ClickHouse: zaman serisi veritabanı
+  # Kafka kanallarını kendisi okuyup tablolara yazar (clickhouse/01_init.sh)
   # ------------------------------------------------------------
   clickhouse:
     image: clickhouse/clickhouse-server:${CLICKHOUSE_SURUM}
@@ -68,7 +69,14 @@ services:
       CLICKHOUSE_USER: ${CLICKHOUSE_USER}
       CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
       CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+      # Başlangıç betiği bunları kullanır
+      KAFKA_IC_ADRES: ${KAFKA_IC_ADRES}
+      TOPIC_HAM: ${TOPIC_HAM}
+      TOPIC_OZET: ${TOPIC_OZET}
+      TOPIC_KOMUT: ${TOPIC_KOMUT}
+      TOPIC_UYGULAMA: ${TOPIC_UYGULAMA}
     volumes:
+      - ./clickhouse/01_init.sh:/docker-entrypoint-initdb.d/01_init.sh:ro
       - clickhouse_veri:/var/lib/clickhouse
     ulimits:
       nofile:
