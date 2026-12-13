@@ -113,6 +113,41 @@ services:
       - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
       - grafana_veri:/var/lib/grafana
 
+  # ------------------------------------------------------------
+  # Spark: trafik.ham -> pencere özetleri -> trafik.ozet
+  # Arayüz: http://localhost:4040
+  # ------------------------------------------------------------
+  spark:
+    image: spark:${SPARK_SURUM}-python3
+    container_name: spark
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    ports:
+      - "${SPARK_UI_PORT}:4040"
+    environment:
+      KAFKA_IC_ADRES: ${KAFKA_IC_ADRES}
+      TOPIC_HAM: ${TOPIC_HAM}
+      TOPIC_OZET: ${TOPIC_OZET}
+      SPARK_PENCERE: ${SPARK_PENCERE}
+      SPARK_KAYDIRMA: ${SPARK_KAYDIRMA}
+      SPARK_WATERMARK: ${SPARK_WATERMARK}
+      SPARK_TETIK: ${SPARK_TETIK}
+    volumes:
+      - ./spark_jobs:/opt/spark_jobs:ro
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - local[2]
+      - --driver-memory
+      - 1g
+      - --conf
+      - spark.jars.ivy=/tmp/.ivy2
+      - --packages
+      - org.apache.spark:spark-sql-kafka-0-10_2.12:${SPARK_SURUM}
+      - /opt/spark_jobs/trafik_ozet.py
+    restart: unless-stopped
+
 # Konteyner silinse bile verilerin kaybolmaması için kalıcı disk alanları
 volumes:
   clickhouse_veri:
