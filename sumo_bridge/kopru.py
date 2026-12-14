@@ -1,11 +1,12 @@
-"""SUMO köprüsü: sensörleri her adımda okur, trafik.ham'a gönderir."""
+"""SUMO köprüsü: sensörleri her adımda okur, trafik.ham'a gönderir,
+sinyal.komut'u dinleyip ışık planını değiştirir."""
 import json
 import os
 import sys
 import time
 
 import yaml
-from kafka import KafkaProducer
+from kafka import KafkaConsumer, KafkaProducer
 
 if "SUMO_HOME" in os.environ:
     sys.path.append(os.path.join(os.environ["SUMO_HOME"], "tools"))
@@ -15,8 +16,7 @@ KAFKA_ADRES = os.getenv("KAFKA_ADRES", "localhost:9094")
 KOSU_ID = os.getenv("KOSU_ID", "normal_sabit_seed1")
 SENARYO = os.getenv("SENARYO", "normal")
 SURE = int(os.getenv("SURE", "3600"))  # simülasyon kaç saniye
-
-
+MOD = os.getenv("MOD", "adaptif")  # "sabit" ya da "adaptif"
 
 
 def sumo_baslat():
@@ -43,8 +43,6 @@ def sensorleri_grupla():
     return e2_gruplari, e1_gruplari
 
 
-
-
 def yonu_olc(sensorler, onceki_araclar):
     """Bir kavşak-yön grubunun ölçümlerini döndürür."""
     seritler = [traci.lanearea.getLaneID(s) for s in sensorler]
@@ -66,12 +64,41 @@ def yonu_olc(sensorler, onceki_araclar):
     return olcum, simdiki_araclar
 
 
+def komutlari_uygula(tuketici, uretici, kavsaklar):
+    """sinyal.komut'tan gelen komutlarla ışık planını değiştirir."""
+    if MOD != "adaptif":
+        return  # sabit modda komutlar görmezden gelinir
+    kayitlar = tuketici.poll(timeout_ms=0)
+    for mesajlar in kayitlar.values():
+        for kayit in mesajlar:
+            komut = kayit.value
+            if komut["kosu_id"] != KOSU_ID:
+                continue  # başka bir koşunun komutu
+            traci.trafficlight.setProgram(kavsaklar[komut["kavsak"]], komut["yeni_plan"])
+            uygulama = {
+                "kosu_id": KOSU_ID,
+                "kavsak": komut["kavsak"],
+                "plan": komut["yeni_plan"],
+                "sim_zamani": traci.simulation.getTime(),
+                "son_gonderim_zamani": komut["son_gonderim_zamani"],
+                "karar_zamani": komut["karar_zamani"],
+                "uygulama_zamani": int(time.time() * 1000),
+            }
+            uretici.send("sinyal.uygulama", key=komut["kavsak"].encode("utf-8"),
+                         value=json.dumps(uygulama).encode("utf-8"))
+            print(f"{komut['kavsak']} -> {komut['yeni_plan']}")
 
 
 def main():
     with open("config/config.yaml", encoding="utf-8") as f:
         kavsaklar = yaml.safe_load(f)["kavsaklar"]
     uretici = KafkaProducer(bootstrap_servers=KAFKA_ADRES)
+    tuketici = KafkaConsumer(
+        "sinyal.komut",
+        bootstrap_servers=KAFKA_ADRES,
+        auto_offset_reset="latest",
+        value_deserializer=lambda b: json.loads(b.decode("utf-8")),
+    )
     sumo_baslat()
     e2_gruplari, _ = sensorleri_grupla()
     onceki = {grup: set() for grup in e2_gruplari}
@@ -80,6 +107,7 @@ def main():
     for _ in range(SURE):
         baslangic = time.time()
         traci.simulationStep()
+        komutlari_uygula(tuketici, uretici, kavsaklar)
         sim_zamani = traci.simulation.getTime()
         for (kavsak, yon), sensorler in e2_gruplari.items():
             olcum, onceki[(kavsak, yon)] = yonu_olc(sensorler, onceki[(kavsak, yon)])
@@ -99,6 +127,7 @@ def main():
             time.sleep(bekle)
 
     uretici.flush()
+    tuketici.close()
     traci.close()
     print(f"{KOSU_ID} bitti: {SURE} sn simule edildi")
 
