@@ -1,0 +1,58 @@
+<additional>
+    <laneAreaDetector id="K1_kuzey_1070027611#5_0" lane="1070027611#5_0" pos="0.0" endPos="19.3" period="1" file="NUL"/>
+    <laneAreaDetector id="K1_kuzey_1070027611#5_1" lane="1070027611#5_1" pos="0.0" endPos="19.3" period="1" file="NUL"/>
+    <laneAreaDetector id="K1_bati_657035680#3_0" lane="657035680#3_0" pos="0.0" endPos="8.1" period="1" file="NUL"/>
+    <laneAreaDetector id="K1_dogu_657035684#1_0" lane="657035684#1_0" pos="0.0" endPos="15.5" period="1" file="NUL"/>
+    <laneAreaDetector id="K1_guney_689515547#0_0" lane="689515547#0_0" pos="0.0" endPos="46.5" period="1" file="NUL"/>
+    <laneAreaDetector id="K1_guney_689515547#0_1" lane="689515547#0_1" pos="0.0" endPos="46.5" period="1" file="NUL"/>
+    <inductionLoop id="K1_cikis_1237215281#1_0" lane="1237215281#1_0" pos="4.6" period="1" file="NUL"/>
+    <inductionLoop id="K1_cikis_185424338#0_0" lane="185424338#0_0" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K1_cikis_185424338#0_1" lane="185424338#0_1" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K1_cikis_657026438#0_0" lane="657026438#0_0" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K1_cikis_657039053#1_0" lane="657039053#1_0" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K1_cikis_657039053#1_1" lane="657039053#1_1" pos="5.0" period="1" file="NUL"/>
+    <laneAreaDetector id="K2_guney_106486436#4_0" lane="106486436#4_0" pos="169.8" endPos="219.8" period="1" file="NUL"/>
+    <laneAreaDetector id="K2_guney_106486436#4_1" lane="106486436#4_1" pos="169.8" endPos="219.8" period="1" file="NUL"/>
+    <laneAreaDetector id="K2_guney_106486436#8_0" lane="106486436#8_0" pos="0.0" endPos="11.1" period="1" file="NUL"/>
+    <laneAreaDetector id="K2_guney_106486436#8_1" lane="106486436#8_1" pos="0.0" endPos="11.1" period="1" file="NUL"/>
+    <laneAreaDetector id="K2_bati_185424338#10_0" lane="185424338#10_0" pos="0.0" endPos="12.6" period="1" file="NUL"/>
+    <laneAreaDetector id="K2_bati_185424338#10_1" lane="185424338#10_1" pos="0.0" endPos="12.6" period="1" file="NUL"/>
+    <laneAreaDetector id="K2_bati_185424338#8_0" lane="185424338#8_0" pos="181.5" endPos="231.5" period="1" file="NUL"/>
+    <laneAreaDetector id="K2_bati_185424338#8_1" lane="185424338#8_1" pos="181.5" endPos="231.5" period="1" file="NUL"/>
+    <laneAreaDetector id="K2_kuzey_653565304#5_0" lane="653565304#5_0" pos="77.0" endPos="127.0" period="1" file="NUL"/>
+    <laneAreaDetector id="K2_kuzey_653565304#5_1" lane="653565304#5_1" pos="77.0" endPos="127.0" period="1" file="NUL"/>
+    <laneAreaDetector id="K2_kuzey_653565304#7_0" lane="653565304#7_0" pos="0.0" endPos="12.7" period="1" file="NUL"/>
+    <laneAreaDetector id="K2_kuzey_653565304#7_1" lane="653565304#7_1" pos="0.0" endPos="12.7" period="1" file="NUL"/>
+    <laneAreaDetector id="K2_dogu_660694017#17_0" lane="660694017#17_0" pos="0.0" endPos="45.1" period="1" file="NUL"/>
+    <laneAreaDetector id="K2_dogu_660694017#17_1" lane="660694017#17_1" pos="0.0" endPos="45.1" period="1" file="NUL"/>
+    <laneAreaDetector id="K2_dogu_660694017#19_0" lane="660694017#19_0" pos="0.0" endPos="11.8" period="1" file="NUL"/>
+    <laneAreaDetector id="K2_dogu_660694017#19_1" lane="660694017#19_1" pos="0.0" endPos="11.8" period="1" file="NUL"/>
+    <inductionLoop id="K2_cikis_106486436#10_0" lane="106486436#10_0" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K2_cikis_106486436#10_1" lane="106486436#10_1" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K2_cikis_106486436#8_0" lane="106486436#8_0" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K2_cikis_106486436#8_1" lane="106486436#8_1" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K2_cikis_185424338#10_0" lane="185424338#10_0" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K2_cikis_185424338#10_1" lane="185424338#10_1" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K2_cikis_185424338#12_0" lane="185424338#12_0" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K2_cikis_185424338#12_1" lane="185424338#12_1" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K2_cikis_653565304#7_0" lane="653565304#7_0" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K2_cikis_653565304#7_1" lane="653565304#7_1" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K2_cikis_653565304#9_0" lane="653565304#9_0" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K2_cikis_653565304#9_1" lane="653565304#9_1" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K2_cikis_660694017#19_0" lane="660694017#19_0" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K2_cikis_660694017#19_1" lane="660694017#19_1" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K2_cikis_660694017#21_0" lane="660694017#21_0" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K2_cikis_660694017#21_1" lane="660694017#21_1" pos="5.0" period="1" file="NUL"/>
+    <laneAreaDetector id="K3_kuzey_-660092016#0_0" lane="-660092016#0_0" pos="0.0" endPos="36.1" period="1" file="NUL"/>
+    <laneAreaDetector id="K3_bati_185424338#19_0" lane="185424338#19_0" pos="62.6" endPos="112.6" period="1" file="NUL"/>
+    <laneAreaDetector id="K3_bati_185424338#19_1" lane="185424338#19_1" pos="62.6" endPos="112.6" period="1" file="NUL"/>
+    <laneAreaDetector id="K3_guney_43919624#13_0" lane="43919624#13_0" pos="0.0" endPos="41.7" period="1" file="NUL"/>
+    <laneAreaDetector id="K3_dogu_660694017#10_0" lane="660694017#10_0" pos="28.8" endPos="78.8" period="1" file="NUL"/>
+    <laneAreaDetector id="K3_dogu_660694017#10_1" lane="660694017#10_1" pos="28.8" endPos="78.8" period="1" file="NUL"/>
+    <inductionLoop id="K3_cikis_-43919624#13_0" lane="-43919624#13_0" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K3_cikis_185424338#22_0" lane="185424338#22_0" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K3_cikis_185424338#22_1" lane="185424338#22_1" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K3_cikis_660092016#0_0" lane="660092016#0_0" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K3_cikis_660694017#13_0" lane="660694017#13_0" pos="5.0" period="1" file="NUL"/>
+    <inductionLoop id="K3_cikis_660694017#13_1" lane="660694017#13_1" pos="5.0" period="1" file="NUL"/>
+</additional>
