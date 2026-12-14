@@ -5,7 +5,7 @@
       <flow id="akbelen_gk" type="araba" begin="0" end="3600" vehsPerHour="400" from="660694017#7" to="657035683#2" departLane="best" departSpeed="max"/>
       <flow id="merzeci_1" type="araba" begin="0" end="3600" vehsPerHour="250" from="106486436#0" to="185424338#23" departLane="best" departSpeed="max"/>
       <flow id="merzeci_2" type="araba" begin="0" end="3600" vehsPerHour="250" from="656511502#0" to="657035683#2" departLane="best" departSpeed="max"/>
-      <flow id="rifat_uslu" type="araba" begin="0" end="3600" vehsPerHour="120" from="185424341#0" to="657035683#2" departLane="best" departSpeed="max"/>
+      <flow id="rifat_uslu" type="araba" begin="0" end="3600" vehsPerHour="400" from="185424341#0" to="657035683#2" departLane="best" departSpeed="max"/>
     <vehicle id="kapali_serit" type="araba" depart="0" departLane="1" departPos="160" departSpeed="0">
         <route edges="1070027611#3"/>
         <stop lane="1070027611#3_1" endPos="165" duration="3600"/>
