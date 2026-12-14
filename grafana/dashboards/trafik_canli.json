@@ -1,0 +1,638 @@
+{
+  "uid": "trafik-canli",
+  "title": "Adaptif Trafik – Canlı İzleme",
+  "description": "Akbelen Bulvarı (Mersin) K1–K3 kavşakları. Son koşunun verileri gösterilir.",
+  "tags": [
+    "trafik",
+    "spark",
+    "kafka"
+  ],
+  "timezone": "browser",
+  "editable": true,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "schemaVersion": 39,
+  "version": 1,
+  "graphTooltip": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Kavşak yoğunluğu (son pencere, en kalabalık yönün ort. kuyruğu)",
+      "description": "Yeşil: düşük (<8 araç), sarı: orta (8–15), kırmızı: yüksek (≥15). Spark'ın son 30 sn'lik özetinden.",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 9,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT\n    round(maxIf(kuyruk, kavsak = 'K1'), 1) AS K1,\n    round(maxIf(kuyruk, kavsak = 'K2'), 1) AS K2,\n    round(maxIf(kuyruk, kavsak = 'K3'), 1) AS K3\nFROM\n(\n    SELECT kavsak, max(ort_kuyruk) AS kuyruk\n    FROM trafik.kavsak_ozetleri FINAL\n    WHERE kosu_id = (SELECT kosu_id FROM trafik.ham_olcumler ORDER BY gonderim_zamani DESC LIMIT 1)\n      AND pencere_bitis = (SELECT max(pencere_bitis) FROM trafik.kavsak_ozetleri\n                           WHERE kosu_id = (SELECT kosu_id FROM trafik.ham_olcumler ORDER BY gonderim_zamani DESC LIMIT 1))\n    GROUP BY kavsak\n)",
+          "pluginVersion": "4.0.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 8
+              },
+              {
+                "color": "red",
+                "value": 15
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "horizontal",
+        "textMode": "value_and_name",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "Aktif ışık planları",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 7,
+        "x": 9,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT\n    kavsak AS `Kavşak`,\n    argMax(aktif_plan, gonderim_zamani) AS `Aktif plan`,\n    formatDateTime(max(gonderim_zamani), '%H:%i:%S', 'Europe/Istanbul') AS `Son ölçüm`\nFROM trafik.ham_olcumler\nWHERE kosu_id = (SELECT kosu_id FROM trafik.ham_olcumler ORDER BY gonderim_zamani DESC LIMIT 1)\nGROUP BY kavsak\nORDER BY kavsak",
+          "pluginVersion": "4.0.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "normal": {
+                  "color": "green",
+                  "index": 0,
+                  "text": "normal"
+                },
+                "kuzey_guney_oncelik": {
+                  "color": "blue",
+                  "index": 1,
+                  "text": "kuzey-güney öncelik"
+                },
+                "dogu_bati_oncelik": {
+                  "color": "orange",
+                  "index": 2,
+                  "text": "doğu-batı öncelik"
+                }
+              }
+            }
+          ],
+          "custom": {
+            "align": "center"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aktif plan"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "İşlenen kayıt / sn (son 1 dk)",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 4,
+        "x": 16,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT round(count() / 60, 1) AS `kayıt/sn`\nFROM trafik.ham_olcumler\nWHERE alinma_zamani > now64(3) - INTERVAL 60 SECOND",
+          "pluginVersion": "4.0.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Ort. uçtan uca gecikme",
+      "description": "Verinin SUMO'dan çıkışından ışığın değişmesine kadar geçen süre.",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 4,
+        "x": 20,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT round(avg(uctan_uca_gecikme_ms)) AS `ort. gecikme (ms)`\nFROM trafik.sinyal_uygulamalari\nWHERE $__timeFilter(uygulama_zamani)",
+          "pluginVersion": "4.0.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Kavşak başına toplam kuyruk (araç, 30 sn pencere)",
+      "description": "4 giriş yönünün ortalama kuyruklarının toplamı.",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 0,
+          "queryType": "timeseries",
+          "rawSql": "SELECT pencere_bitis AS t, kavsak, round(sum(ort_kuyruk), 2) AS kuyruk\nFROM trafik.kavsak_ozetleri FINAL\nWHERE $__timeFilter(pencere_bitis) AND kosu_id = (SELECT kosu_id FROM trafik.ham_olcumler ORDER BY gonderim_zamani DESC LIMIT 1)\nGROUP BY t, kavsak\nORDER BY t",
+          "pluginVersion": "4.0.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "auto",
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Ortalama hız (m/s)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 15
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 0,
+          "queryType": "timeseries",
+          "rawSql": "SELECT pencere_bitis AS t, kavsak, round(avg(ort_hiz), 2) AS hiz\nFROM trafik.kavsak_ozetleri FINAL\nWHERE $__timeFilter(pencere_bitis) AND kosu_id = (SELECT kosu_id FROM trafik.ham_olcumler ORDER BY gonderim_zamani DESC LIMIT 1)\nGROUP BY t, kavsak\nORDER BY t",
+          "pluginVersion": "4.0.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "velocityms",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "auto",
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Ortalama bekleme (sn)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 15
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 0,
+          "queryType": "timeseries",
+          "rawSql": "SELECT pencere_bitis AS t, kavsak, round(avg(ort_bekleme), 2) AS bekleme\nFROM trafik.kavsak_ozetleri FINAL\nWHERE $__timeFilter(pencere_bitis) AND kosu_id = (SELECT kosu_id FROM trafik.ham_olcumler ORDER BY gonderim_zamani DESC LIMIT 1)\nGROUP BY t, kavsak\nORDER BY t",
+          "pluginVersion": "4.0.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "auto",
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "state-timeline",
+      "title": "Işık planı zaman çizelgesi",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 23
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT\n    toStartOfInterval(gonderim_zamani, INTERVAL 5 SECOND) AS t,\n    argMaxIf(aktif_plan, gonderim_zamani, kavsak = 'K1') AS K1,\n    argMaxIf(aktif_plan, gonderim_zamani, kavsak = 'K2') AS K2,\n    argMaxIf(aktif_plan, gonderim_zamani, kavsak = 'K3') AS K3\nFROM trafik.ham_olcumler\nWHERE $__timeFilter(gonderim_zamani) AND kosu_id = (SELECT kosu_id FROM trafik.ham_olcumler ORDER BY gonderim_zamani DESC LIMIT 1)\nGROUP BY t\nORDER BY t",
+          "pluginVersion": "4.0.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "normal": {
+                  "color": "green",
+                  "index": 0,
+                  "text": "normal"
+                },
+                "kuzey_guney_oncelik": {
+                  "color": "blue",
+                  "index": 1,
+                  "text": "kuzey-güney öncelik"
+                },
+                "dogu_bati_oncelik": {
+                  "color": "orange",
+                  "index": 2,
+                  "text": "doğu-batı öncelik"
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 0
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showValue": "auto",
+        "mergeValues": true,
+        "rowHeight": 0.8,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "Sinyal plan değişiklikleri (karar servisi)",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 14,
+        "x": 0,
+        "y": 30
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT\n    formatDateTime(karar_zamani, '%H:%i:%S', 'Europe/Istanbul') AS `Saat`,\n    kavsak AS `Kavşak`,\n    eski_plan AS `Eski plan`,\n    yeni_plan AS `Yeni plan`,\n    yogunluk AS `Yoğunluk`,\n    sebep AS `Sebep`\nFROM trafik.sinyal_kararlari\nWHERE $__timeFilter(karar_zamani)\nORDER BY karar_zamani DESC\nLIMIT 50",
+          "pluginVersion": "4.0.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "normal": {
+                  "color": "green",
+                  "index": 0,
+                  "text": "normal"
+                },
+                "kuzey_guney_oncelik": {
+                  "color": "blue",
+                  "index": 1,
+                  "text": "kuzey-güney öncelik"
+                },
+                "dogu_bati_oncelik": {
+                  "color": "orange",
+                  "index": 2,
+                  "text": "doğu-batı öncelik"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Uçtan uca gecikme (ms)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 10,
+        "x": 14,
+        "y": 30
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 0,
+          "queryType": "timeseries",
+          "rawSql": "SELECT uygulama_zamani AS t, kavsak, uctan_uca_gecikme_ms AS gecikme_ms\nFROM trafik.sinyal_uygulamalari\nWHERE $__timeFilter(uygulama_zamani)\nORDER BY t",
+          "pluginVersion": "4.0.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "auto",
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    }
+  ],
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  }
+}

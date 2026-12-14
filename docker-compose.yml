@@ -51,3 +51,104 @@ services:
         echo "Kafka kanallari:"
         /opt/kafka/bin/kafka-topics.sh --bootstrap-server ${KAFKA_IC_ADRES} --list
     restart: "no"
+
+  # ------------------------------------------------------------
+  # ClickHouse: zaman serisi veritabanı
+  # Kafka kanallarını kendisi okuyup tablolara yazar (clickhouse/01_init.sh)
+  # ------------------------------------------------------------
+  clickhouse:
+    image: clickhouse/clickhouse-server:${CLICKHOUSE_SURUM}
+    container_name: clickhouse
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    ports:
+      - "${CLICKHOUSE_HTTP_PORT}:8123"
+    environment:
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+      # Başlangıç betiği bunları kullanır
+      KAFKA_IC_ADRES: ${KAFKA_IC_ADRES}
+      TOPIC_HAM: ${TOPIC_HAM}
+      TOPIC_OZET: ${TOPIC_OZET}
+      TOPIC_KOMUT: ${TOPIC_KOMUT}
+      TOPIC_UYGULAMA: ${TOPIC_UYGULAMA}
+    volumes:
+      - ./clickhouse/01_init.sh:/docker-entrypoint-initdb.d/01_init.sh:ro
+      - clickhouse_veri:/var/lib/clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test: ["CMD-SHELL", "clickhouse-client --user \"$$CLICKHOUSE_USER\" --password \"$$CLICKHOUSE_PASSWORD\" --query 'SELECT 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  # ------------------------------------------------------------
+  # Grafana: canlı dashboard -> http://localhost:3000
+  # ------------------------------------------------------------
+  grafana:
+    image: grafana/grafana:${GRAFANA_SURUM}
+    container_name: grafana
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    ports:
+      - "${GRAFANA_PORT}:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+      GF_INSTALL_PLUGINS: grafana-clickhouse-datasource
+      # Bağlantı dosyası (clickhouse.yml) bunları kullanır
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_veri:/var/lib/grafana
+
+  # ------------------------------------------------------------
+  # Spark: trafik.ham -> pencere özetleri -> trafik.ozet
+  # Arayüz: http://localhost:4040
+  # ------------------------------------------------------------
+  spark:
+    image: spark:${SPARK_SURUM}-python3
+    container_name: spark
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    ports:
+      - "${SPARK_UI_PORT}:4040"
+    environment:
+      KAFKA_IC_ADRES: ${KAFKA_IC_ADRES}
+      TOPIC_HAM: ${TOPIC_HAM}
+      TOPIC_OZET: ${TOPIC_OZET}
+      SPARK_PENCERE: ${SPARK_PENCERE}
+      SPARK_KAYDIRMA: ${SPARK_KAYDIRMA}
+      SPARK_WATERMARK: ${SPARK_WATERMARK}
+      SPARK_TETIK: ${SPARK_TETIK}
+    volumes:
+      - ./spark_jobs:/opt/spark_jobs:ro
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - local[2]
+      - --driver-memory
+      - 1g
+      - --conf
+      - spark.jars.ivy=/tmp/.ivy2
+      - --packages
+      - org.apache.spark:spark-sql-kafka-0-10_2.12:${SPARK_SURUM}
+      - /opt/spark_jobs/trafik_ozet.py
+    restart: unless-stopped
+
+# Konteyner silinse bile verilerin kaybolmaması için kalıcı disk alanları
+volumes:
+  clickhouse_veri:
+  grafana_veri:

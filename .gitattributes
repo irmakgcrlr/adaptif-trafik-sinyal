@@ -1,0 +1,3 @@
+# .sh dosyaları her zaman Linux satır sonuyla (LF) kalsın.
+# Aksi halde Docker içinde "bad interpreter" hatası verir.
+*.sh text eol=lf
