@@ -6,3 +6,9 @@ kavsaklar:
   K1: "cluster_1326767956_6153994798_6153994799_6153994803_#5more"  # Gözne Yolu / Rıfat Uslu (mezarlık köşesi), kuzey
   K2: "joinedS_1224988899_1224988927_1289385055_364444576"  # Hüseyin Okan Merzeci Bulvarı, orta
   K3: "cluster_6135319988_6135319989_6135319990_6135319991_#4more"  # 82002 / 80002 Sokak, güney
+  
+karar:
+  giris_esigi: 15        # ort_kuyruk bunu geçerse "yüksek"
+  cikis_esigi: 10        # ort_kuyruk bunun altına inerse "normal"e dön
+  ardisik_pencere: 3     # kaç pencere üst üste yüksek olmalı
+  min_aralik_sn: 90      # iki plan değişikliği arası en az süre
