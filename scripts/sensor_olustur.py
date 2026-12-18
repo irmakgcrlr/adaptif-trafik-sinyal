@@ -12,7 +12,9 @@ import sumolib  # noqa: E402
 
 KONFIG = "config/config.yaml"
 CIKTI = "sumo/sensorler.add.xml"
-E2_BOY = 50  # metre: kavşaktan geriye doğru izlenen mesafe
+E2_BOY = 100  # metre: kavşaktan geriye doğru izlenen mesafe
+# Not: Kavşağa bitişik kenar kısaysa (ör. K1 kuzey 19 m) sensör bir önceki
+# kenarlara da uzatılır; yoksa kuyruğun büyük kısmı görülmez.
 
 
 def giris_yonu(serit):
@@ -34,6 +36,13 @@ with open(KONFIG, encoding="utf-8") as f:
     konfig = yaml.safe_load(f)
 ag = sumolib.net.readNet(konfig["sumo"]["ag_dosyasi"])
 
+# Ağdaki tüm ışıkların giriş şeritleri (sensör uzatılırken bunlara girilmez)
+isikli_girisler = set()
+for tum_isik in ag.getTrafficLights():
+    for baglantilar in tum_isik.getLinks().values():
+        for giris_serit, _, _ in baglantilar:
+            isikli_girisler.add(giris_serit.getID())
+
 satirlar = ["<additional>"]
 for kavsak, isik_id in konfig["kavsaklar"].items():
     isik = ag.getTLS(isik_id)
@@ -43,13 +52,26 @@ for kavsak, isik_id in konfig["kavsaklar"].items():
             giren.add(giris_serit)
             cikan.add(cikis_serit)
 
+    eklenen = set()  # aynı şeride iki kez sensör koymamak için
     for serit in sorted(giren, key=lambda s: s.getID()):
         yon = giris_yonu(serit)
-        son = math.floor((serit.getLength() - 0.1) * 10) / 10
-        bas = max(0, son - E2_BOY)
-        satirlar.append(
-            f'    <laneAreaDetector id="{kavsak}_{yon}_{serit.getID()}" lane="{serit.getID()}" '
-            f'pos="{bas:.1f}" endPos="{son}" period="1" file="NUL"/>')
+        # Kavşaktan geriye doğru yürü: (şerit, kalan mesafe, ilk şerit mi)
+        yurunecek = [(serit, E2_BOY, True)]
+        while yurunecek:
+            s, kalan, ilk = yurunecek.pop()
+            if kalan <= 0 or s.getID() in eklenen:
+                continue
+            if not ilk and s.getID() in isikli_girisler:
+                continue  # başka bir ışığın giriş şeridine taşma
+            eklenen.add(s.getID())
+            son = math.floor((s.getLength() - 0.1) * 10) / 10
+            bas = max(0, son - kalan)
+            satirlar.append(
+                f'    <laneAreaDetector id="{kavsak}_{yon}_{s.getID()}" lane="{s.getID()}" '
+                f'pos="{bas:.1f}" endPos="{son}" period="1" file="NUL"/>')
+            # Bu şerit yetmediyse, ona bağlanan önceki şeritlere devam et
+            for onceki in s.getIncoming():
+                yurunecek.append((onceki, kalan - son, False))
 
     for serit in sorted(cikan, key=lambda s: s.getID()):
         satirlar.append(
