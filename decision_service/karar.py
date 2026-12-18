@@ -18,17 +18,20 @@ YON_PLAN = {
     "bati": "dogu_bati_oncelik",
 }
 
-ardisik = {}        # (kavsak, yon) -> üst üste kaç pencere yüksek
-son_kuyruk = {}     # (kavsak, yon) -> son ort_kuyruk
-aktif_plan = {}     # kavsak -> şu anki plan
-son_degisim = {}    # kavsak -> son plan değişikliğinin zamanı (sn)
+# Durum her koşu için ayrı tutulur (anahtarın başında kosu_id var).
+# Böylece bir koşudan kalan plan bilgisi sonraki koşuya taşınmaz.
+ardisik = {}        # (kosu_id, kavsak, yon) -> üst üste kaç pencere yüksek
+son_kuyruk = {}     # (kosu_id, kavsak, yon) -> son ort_kuyruk
+aktif_plan = {}     # (kosu_id, kavsak) -> şu anki plan
+son_degisim = {}    # (kosu_id, kavsak) -> son plan değişikliğinin zamanı (sn)
 
 
 
 
 def karar_ver(ozet):
-    kavsak, yon = ozet["kavsak"], ozet["yon"]
-    anahtar = (kavsak, yon)
+    kosu, kavsak, yon = ozet["kosu_id"], ozet["kavsak"], ozet["yon"]
+    anahtar = (kosu, kavsak, yon)
+    kavsak_anahtari = (kosu, kavsak)
     kuyruk = ozet["ort_kuyruk"]
     son_kuyruk[anahtar] = kuyruk
 
@@ -38,15 +41,16 @@ def karar_ver(ozet):
         ardisik[anahtar] = 0
 
     simdi = time.time()
-    if simdi - son_degisim.get(kavsak, 0) < AYAR["min_aralik_sn"]:
+    if simdi - son_degisim.get(kavsak_anahtari, 0) < AYAR["min_aralik_sn"]:
         return None  # son değişiklikten beri 90 sn geçmedi
 
-    mevcut = aktif_plan.get(kavsak, "normal")
+    mevcut = aktif_plan.get(kavsak_anahtari, "normal")
     if ardisik[anahtar] >= AYAR["ardisik_pencere"]:
         yeni, yogunluk = YON_PLAN[yon], "yuksek"
         sebep = f"{yon} ort_kuyruk > {AYAR['giris_esigi']}, {AYAR['ardisik_pencere']} ardisik pencere"
     elif mevcut != "normal" and all(
-            k < AYAR["cikis_esigi"] for (kv, _), k in son_kuyruk.items() if kv == kavsak):
+            k < AYAR["cikis_esigi"] for (ks, kv, _), k in son_kuyruk.items()
+            if ks == kosu and kv == kavsak):
         yeni, yogunluk = "normal", "normal"
         sebep = f"tum yonler ort_kuyruk < {AYAR['cikis_esigi']}"
     else:
@@ -55,8 +59,8 @@ def karar_ver(ozet):
     if yeni == mevcut:
         return None
 
-    aktif_plan[kavsak] = yeni
-    son_degisim[kavsak] = simdi
+    aktif_plan[kavsak_anahtari] = yeni
+    son_degisim[kavsak_anahtari] = simdi
     return {
         "kosu_id": ozet["kosu_id"],
         "kavsak": kavsak,
