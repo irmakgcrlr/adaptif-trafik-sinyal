@@ -100,6 +100,8 @@ def main():
         value_deserializer=lambda b: json.loads(b.decode("utf-8")),
     )
     sumo_baslat()
+    for tls_id in kavsaklar.values():
+      traci.trafficlight.setProgram(tls_id, "normal")
     e2_gruplari, _ = sensorleri_grupla()
     onceki = {grup: set() for grup in e2_gruplari}
     adim_suresi = 1.0 / float(os.getenv("HIZ", "1"))
