@@ -148,6 +148,58 @@ services:
       - /opt/spark_jobs/trafik_ozet.py
     restart: unless-stopped
 
+  # ------------------------------------------------------------
+  # Karar servisi (Kişi 1): trafik.ozet -> eşik kuralları -> sinyal.komut
+  # ------------------------------------------------------------
+  karar-servisi:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.servis
+    container_name: karar-servisi
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    environment:
+      KAFKA_ADRES: ${KAFKA_IC_ADRES}
+    working_dir: /app
+    volumes:
+      - ./decision_service:/app/decision_service:ro
+      - ./config:/app/config:ro
+    command: ["python", "decision_service/karar.py"]
+    restart: unless-stopped
+
+  # ------------------------------------------------------------
+  # SUMO köprüsü (Kişi 1): SUMO simülasyonu <-> Kafka (TraCI)
+  # Bir koşuyu çalıştırır ve biter. Ayarlar .env'deki Simülasyon bölümünde.
+  # ------------------------------------------------------------
+  sumo-kopru:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.servis
+    container_name: sumo-kopru
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      spark:
+        condition: service_started
+      karar-servisi:
+        condition: service_started
+    environment:
+      KAFKA_ADRES: ${KAFKA_IC_ADRES}
+      KOSU_ID: ${KOSU_ID}
+      SENARYO: ${SENARYO}
+      MOD: ${MOD}
+      SEED: ${SEED}
+      SURE: ${SURE}
+      HIZ: ${HIZ}
+    working_dir: /app
+    volumes:
+      - ./sumo_bridge:/app/sumo_bridge:ro
+      - ./sumo:/app/sumo:ro
+      - ./config:/app/config:ro
+    command: ["python", "sumo_bridge/kopru.py"]
+    restart: "no"
+
 # Konteyner silinse bile verilerin kaybolmaması için kalıcı disk alanları
 volumes:
   clickhouse_veri:
