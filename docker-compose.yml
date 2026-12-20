@@ -197,6 +197,7 @@ services:
       - ./sumo_bridge:/app/sumo_bridge:ro
       - ./sumo:/app/sumo:ro
       - ./config:/app/config:ro
+      - ./experiments/sonuclar:/app/sonuclar
     command: ["python", "sumo_bridge/kopru.py"]
     restart: "no"
 
