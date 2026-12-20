@@ -12,5 +12,6 @@ karar:
   # (K1 güney). Giriş eşiği bunun hemen üstünde, normal günde yanlış alarm olmaz.
   giris_esigi: 8         # ort_kuyruk bunu geçerse "yüksek"
   cikis_esigi: 4         # kavşağın tüm yönleri bunun altına inerse "normal"e dön
-  ardisik_pencere: 3     # kaç pencere üst üste yüksek olmalı
+  ardisik_pencere: 3     # kaç pencere üst üste yüksek olmalı (giriş)
+  cikis_ardisik_pencere: 3  # kaç pencere üst üste düşük olmalı (çıkış, gidip gelmeyi önler)
   min_aralik_sn: 90      # iki plan değişikliği arası en az süre

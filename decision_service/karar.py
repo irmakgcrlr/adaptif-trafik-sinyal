@@ -20,41 +20,52 @@ YON_PLAN = {
 
 # Durum her koşu için ayrı tutulur (anahtarın başında kosu_id var).
 # Böylece bir koşudan kalan plan bilgisi sonraki koşuya taşınmaz.
-ardisik = {}        # (kosu_id, kavsak, yon) -> üst üste kaç pencere yüksek
-son_kuyruk = {}     # (kosu_id, kavsak, yon) -> son ort_kuyruk
+yuksek_sayac = {}   # (kosu_id, kavsak, yon) -> üst üste kaç pencere YÜKSEK
+dusuk_sayac = {}    # (kosu_id, kavsak, yon) -> üst üste kaç pencere DÜŞÜK
 aktif_plan = {}     # (kosu_id, kavsak) -> şu anki plan
 son_degisim = {}    # (kosu_id, kavsak) -> son plan değişikliğinin zamanı (sn)
 
 
+def yogunluk_seviyesi(kuyruk):
+    """Ortalama kuyruğu üç seviyeye ayırır.
+    dusuk : kuyruk < cikis_esigi            (normale dönülebilir)
+    orta  : cikis_esigi <= kuyruk <= giris_esigi (histerezis bandı, plan DEĞİŞMEZ)
+    yuksek: kuyruk > giris_esigi            (öncelik planına geçilebilir)"""
+    if kuyruk > AYAR["giris_esigi"]:
+        return "yuksek"
+    if kuyruk < AYAR["cikis_esigi"]:
+        return "dusuk"
+    return "orta"
 
 
 def karar_ver(ozet):
     kosu, kavsak, yon = ozet["kosu_id"], ozet["kavsak"], ozet["yon"]
     anahtar = (kosu, kavsak, yon)
     kavsak_anahtari = (kosu, kavsak)
-    kuyruk = ozet["ort_kuyruk"]
-    son_kuyruk[anahtar] = kuyruk
+    seviye = yogunluk_seviyesi(ozet["ort_kuyruk"])
 
-    if kuyruk > AYAR["giris_esigi"]:
-        ardisik[anahtar] = ardisik.get(anahtar, 0) + 1
-    else:
-        ardisik[anahtar] = 0
+    # Bu yön kaç penceredir üst üste yüksek / düşük? Orta seviye ikisini de sıfırlar.
+    yuksek_sayac[anahtar] = yuksek_sayac.get(anahtar, 0) + 1 if seviye == "yuksek" else 0
+    dusuk_sayac[anahtar] = dusuk_sayac.get(anahtar, 0) + 1 if seviye == "dusuk" else 0
 
     simdi = time.time()
     if simdi - son_degisim.get(kavsak_anahtari, 0) < AYAR["min_aralik_sn"]:
-        return None  # son değişiklikten beri 90 sn geçmedi
+        return None  # son değişiklikten beri min_aralik_sn geçmedi
 
     mevcut = aktif_plan.get(kavsak_anahtari, "normal")
-    if ardisik[anahtar] >= AYAR["ardisik_pencere"]:
+    if yuksek_sayac[anahtar] >= AYAR["ardisik_pencere"]:
+        # GİRİŞ: bu yön ardisik_pencere kadar üst üste yüksek -> o yöne öncelik
         yeni, yogunluk = YON_PLAN[yon], "yuksek"
         sebep = f"{yon} ort_kuyruk > {AYAR['giris_esigi']}, {AYAR['ardisik_pencere']} ardisik pencere"
     elif mevcut != "normal" and all(
-            k < AYAR["cikis_esigi"] for (ks, kv, _), k in son_kuyruk.items()
-            if ks == kosu and kv == kavsak):
-        yeni, yogunluk = "normal", "normal"
-        sebep = f"tum yonler ort_kuyruk < {AYAR['cikis_esigi']}"
+            sayi >= AYAR["cikis_ardisik_pencere"]
+            for (ks, kv, _), sayi in dusuk_sayac.items() if ks == kosu and kv == kavsak):
+        # ÇIKIŞ: kavşağın TÜM yönleri cikis_ardisik_pencere kadar üst üste düşük -> normal
+        yeni, yogunluk = "normal", "dusuk"
+        sebep = (f"tum yonler ort_kuyruk < {AYAR['cikis_esigi']}, "
+                 f"{AYAR['cikis_ardisik_pencere']} ardisik pencere")
     else:
-        return None
+        return None  # orta seviye ya da şart henüz dolmadı: plan aynı kalır
 
     if yeni == mevcut:
         return None
@@ -71,8 +82,6 @@ def karar_ver(ozet):
         "son_gonderim_zamani": ozet["son_gonderim_zamani"],
         "karar_zamani": int(time.time() * 1000),
     }
-
-
 
 
 def main():
