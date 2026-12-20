@@ -13,6 +13,10 @@ if "SUMO_HOME" in os.environ:
 import traci  # noqa: E402
 
 KAFKA_ADRES = os.getenv("KAFKA_ADRES", "localhost:9094")
+# Kanal (topic) adları .env'den gelir; yoksa varsayılanlar kullanılır
+TOPIC_HAM = os.getenv("TOPIC_HAM", "trafik.ham")
+TOPIC_KOMUT = os.getenv("TOPIC_KOMUT", "sinyal.komut")
+TOPIC_UYGULAMA = os.getenv("TOPIC_UYGULAMA", "sinyal.uygulama")
 KOSU_ID = os.getenv("KOSU_ID", "normal_sabit_seed1")
 SENARYO = os.getenv("SENARYO", "normal")
 SURE = int(os.getenv("SURE", "3600"))  # simülasyon kaç saniye
@@ -86,7 +90,7 @@ def komutlari_uygula(tuketici, uretici, kavsaklar):
                 "karar_zamani": komut["karar_zamani"],
                 "uygulama_zamani": int(time.time() * 1000),
             }
-            uretici.send("sinyal.uygulama", key=komut["kavsak"].encode("utf-8"),
+            uretici.send(TOPIC_UYGULAMA, key=komut["kavsak"].encode("utf-8"),
                          value=json.dumps(uygulama).encode("utf-8"))
             print(f"{komut['kavsak']} -> {komut['yeni_plan']}")
 
@@ -96,7 +100,7 @@ def main():
         kavsaklar = yaml.safe_load(f)["kavsaklar"]
     uretici = KafkaProducer(bootstrap_servers=KAFKA_ADRES)
     tuketici = KafkaConsumer(
-        "sinyal.komut",
+        TOPIC_KOMUT,
         bootstrap_servers=KAFKA_ADRES,
         auto_offset_reset="latest",
         value_deserializer=lambda b: json.loads(b.decode("utf-8")),
@@ -124,7 +128,7 @@ def main():
                 "aktif_plan": traci.trafficlight.getProgram(kavsaklar[kavsak]),
                 "gonderim_zamani": int(time.time() * 1000),
             }
-            uretici.send("trafik.ham", key=kavsak.encode("utf-8"),
+            uretici.send(TOPIC_HAM, key=kavsak.encode("utf-8"),
                          value=json.dumps(mesaj).encode("utf-8"))
         bekle = adim_suresi - (time.time() - baslangic)
         if bekle > 0:

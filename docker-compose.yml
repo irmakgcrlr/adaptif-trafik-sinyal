@@ -161,6 +161,8 @@ services:
         condition: service_completed_successfully
     environment:
       KAFKA_ADRES: ${KAFKA_IC_ADRES}
+      TOPIC_OZET: ${TOPIC_OZET}
+      TOPIC_KOMUT: ${TOPIC_KOMUT}
     working_dir: /app
     volumes:
       - ./decision_service:/app/decision_service:ro
@@ -186,6 +188,9 @@ services:
         condition: service_started
     environment:
       KAFKA_ADRES: ${KAFKA_IC_ADRES}
+      TOPIC_HAM: ${TOPIC_HAM}
+      TOPIC_KOMUT: ${TOPIC_KOMUT}
+      TOPIC_UYGULAMA: ${TOPIC_UYGULAMA}
       KOSU_ID: ${KOSU_ID}
       SENARYO: ${SENARYO}
       MOD: ${MOD}

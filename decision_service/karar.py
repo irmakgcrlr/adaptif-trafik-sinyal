@@ -7,6 +7,9 @@ import yaml
 from kafka import KafkaConsumer, KafkaProducer
 
 KAFKA_ADRES = os.getenv("KAFKA_ADRES", "localhost:9094")
+# Kanal (topic) adları .env'den gelir; yoksa varsayılanlar kullanılır
+TOPIC_OZET = os.getenv("TOPIC_OZET", "trafik.ozet")
+TOPIC_KOMUT = os.getenv("TOPIC_KOMUT", "sinyal.komut")
 
 with open("config/config.yaml", encoding="utf-8") as f:
     AYAR = yaml.safe_load(f)["karar"]
@@ -86,7 +89,7 @@ def karar_ver(ozet):
 
 def main():
     tuketici = KafkaConsumer(
-        "trafik.ozet",
+        TOPIC_OZET,
         bootstrap_servers=KAFKA_ADRES,
         group_id="karar_servisi",
         auto_offset_reset="latest",
@@ -98,7 +101,7 @@ def main():
     for kayit in tuketici:
         komut = karar_ver(kayit.value)
         if komut:
-            uretici.send("sinyal.komut", key=komut["kavsak"].encode("utf-8"),
+            uretici.send(TOPIC_KOMUT, key=komut["kavsak"].encode("utf-8"),
                          value=json.dumps(komut).encode("utf-8"))
             uretici.flush()
             print(f"{komut['kavsak']}: {komut['eski_plan']} -> {komut['yeni_plan']} ({komut['sebep']})")
