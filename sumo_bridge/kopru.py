@@ -27,6 +27,8 @@ def sumo_baslat():
         "-r", f"sumo/senaryolar/{SENARYO}.rou.xml",
         "--seed", os.getenv("SEED", "1"),
         "--no-step-log", "true",
+        "--tripinfo-output", f"sonuclar/{KOSU_ID}_tripinfo.xml",
+        "--tripinfo-output.write-unfinished", "true",
     ]
     traci.start(komut)
 
