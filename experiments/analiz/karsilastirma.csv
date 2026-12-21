@@ -1,0 +1,22 @@
+senaryo,metrik,birim,sabit,adaptif,iyilesme_yuzde
+normal,Ortalama bekleme süresi,sn / araç,20.53,20.53,0.0
+normal,Ortalama zaman kaybı,sn / araç,39.8,39.8,0.0
+normal,Ortalama seyahat süresi,sn / araç,199.83,199.83,0.0
+normal,Ortalama duruş sayısı,duruş / araç,1.27,1.27,0.0
+normal,Ortalama hız,km/sa,39.62,39.62,0.0
+normal,Throughput (tamamlanan araç),araç / saat,1346.67,1346.67,0.0
+normal,Simülasyon sonunda yolda kalan,araç,73.33,73.33,0.0
+ani_artis,Ortalama bekleme süresi,sn / araç,51.56,24.71,52.1
+ani_artis,Ortalama zaman kaybı,sn / araç,89.9,49.02,45.5
+ani_artis,Ortalama seyahat süresi,sn / araç,259.97,215.87,17.0
+ani_artis,Ortalama duruş sayısı,duruş / araç,3.01,1.54,48.9
+ani_artis,Ortalama hız,km/sa,35.81,38.69,8.0
+ani_artis,Throughput (tamamlanan araç),araç / saat,1545.33,1546.67,0.1
+ani_artis,Simülasyon sonunda yolda kalan,araç,74.67,73.33,1.8
+serit_kapanmasi,Ortalama bekleme süresi,sn / araç,106.98,41.03,61.6
+serit_kapanmasi,Ortalama zaman kaybı,sn / araç,170.6,72.63,57.4
+serit_kapanmasi,Ortalama seyahat süresi,sn / araç,302.88,231.41,23.6
+serit_kapanmasi,Ortalama duruş sayısı,duruş / araç,6.67,2.36,64.6
+serit_kapanmasi,Ortalama hız,km/sa,32.8,35.72,8.9
+serit_kapanmasi,Throughput (tamamlanan araç),araç / saat,1922.67,2052.0,6.7
+serit_kapanmasi,Simülasyon sonunda yolda kalan,araç,277.33,148.0,46.6
