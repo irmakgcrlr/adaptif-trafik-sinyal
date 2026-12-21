@@ -1,0 +1,43 @@
+"kosu_id","kavsak","eski_plan","yeni_plan","yogunluk","sebep","karar_zamani_ms"
+"ani_artis_adaptif_seed1","K1","normal","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797818278530
+"ani_artis_adaptif_seed1","K1","kuzey_guney_oncelik","normal","dusuk","tum yonler ort_kuyruk < 4, 3 ardisik pencere",1797818568198
+"ani_artis_adaptif_seed2","K1","normal","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797820128691
+"ani_artis_adaptif_seed2","K1","kuzey_guney_oncelik","normal","dusuk","tum yonler ort_kuyruk < 4, 3 ardisik pencere",1797820368288
+"ani_artis_adaptif_seed3","K1","normal","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797821968529
+"ani_artis_adaptif_seed3","K1","kuzey_guney_oncelik","normal","dusuk","tum yonler ort_kuyruk < 4, 3 ardisik pencere",1797822248178
+"ani_artis_sabit_seed1","K1","normal","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797810768216
+"ani_artis_sabit_seed2","K1","normal","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797810968263
+"ani_artis_sabit_seed2","K1","kuzey_guney_oncelik","normal","dusuk","tum yonler ort_kuyruk < 4, 3 ardisik pencere",1797811068247
+"ani_artis_sabit_seed3","K1","normal","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797811178231
+"serit_kapanmasi_adaptif_seed1","K1","normal","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797823178443
+"serit_kapanmasi_adaptif_seed1","K1","kuzey_guney_oncelik","dogu_bati_oncelik","yuksek","bati ort_kuyruk > 8, 3 ardisik pencere",1797823418615
+"serit_kapanmasi_adaptif_seed1","K1","dogu_bati_oncelik","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797823518651
+"serit_kapanmasi_adaptif_seed1","K1","kuzey_guney_oncelik","dogu_bati_oncelik","yuksek","bati ort_kuyruk > 8, 3 ardisik pencere",1797823818327
+"serit_kapanmasi_adaptif_seed1","K1","dogu_bati_oncelik","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797823908362
+"serit_kapanmasi_adaptif_seed1","K1","kuzey_guney_oncelik","dogu_bati_oncelik","yuksek","bati ort_kuyruk > 8, 3 ardisik pencere",1797824178426
+"serit_kapanmasi_adaptif_seed1","K1","dogu_bati_oncelik","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797824268459
+"serit_kapanmasi_adaptif_seed1","K1","kuzey_guney_oncelik","dogu_bati_oncelik","yuksek","bati ort_kuyruk > 8, 3 ardisik pencere",1797824588567
+"serit_kapanmasi_adaptif_seed1","K1","dogu_bati_oncelik","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797824678634
+"serit_kapanmasi_adaptif_seed2","K1","normal","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797824968377
+"serit_kapanmasi_adaptif_seed2","K1","kuzey_guney_oncelik","normal","dusuk","tum yonler ort_kuyruk < 4, 3 ardisik pencere",1797825058436
+"serit_kapanmasi_adaptif_seed2","K1","normal","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797825148483
+"serit_kapanmasi_adaptif_seed2","K1","kuzey_guney_oncelik","dogu_bati_oncelik","yuksek","bati ort_kuyruk > 8, 3 ardisik pencere",1797825388613
+"serit_kapanmasi_adaptif_seed2","K1","dogu_bati_oncelik","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797825478642
+"serit_kapanmasi_adaptif_seed2","K1","kuzey_guney_oncelik","dogu_bati_oncelik","yuksek","bati ort_kuyruk > 8, 3 ardisik pencere",1797825748328
+"serit_kapanmasi_adaptif_seed2","K1","dogu_bati_oncelik","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797825838353
+"serit_kapanmasi_adaptif_seed2","K1","kuzey_guney_oncelik","dogu_bati_oncelik","yuksek","bati ort_kuyruk > 8, 3 ardisik pencere",1797826068506
+"serit_kapanmasi_adaptif_seed2","K1","dogu_bati_oncelik","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797826158574
+"serit_kapanmasi_adaptif_seed2","K1","kuzey_guney_oncelik","dogu_bati_oncelik","yuksek","bati ort_kuyruk > 8, 3 ardisik pencere",1797826428206
+"serit_kapanmasi_adaptif_seed2","K1","dogu_bati_oncelik","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797826518264
+"serit_kapanmasi_adaptif_seed3","K1","normal","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797826808632
+"serit_kapanmasi_adaptif_seed3","K1","kuzey_guney_oncelik","dogu_bati_oncelik","yuksek","bati ort_kuyruk > 8, 3 ardisik pencere",1797827098321
+"serit_kapanmasi_adaptif_seed3","K1","dogu_bati_oncelik","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797827188372
+"serit_kapanmasi_adaptif_seed3","K1","kuzey_guney_oncelik","dogu_bati_oncelik","yuksek","bati ort_kuyruk > 8, 3 ardisik pencere",1797827498549
+"serit_kapanmasi_adaptif_seed3","K1","dogu_bati_oncelik","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797827588615
+"serit_kapanmasi_adaptif_seed3","K1","kuzey_guney_oncelik","dogu_bati_oncelik","yuksek","bati ort_kuyruk > 8, 3 ardisik pencere",1797827818211
+"serit_kapanmasi_adaptif_seed3","K1","dogu_bati_oncelik","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797827908340
+"serit_kapanmasi_adaptif_seed3","K1","kuzey_guney_oncelik","dogu_bati_oncelik","yuksek","bati ort_kuyruk > 8, 3 ardisik pencere",1797828178413
+"serit_kapanmasi_adaptif_seed3","K1","dogu_bati_oncelik","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797828268501
+"serit_kapanmasi_sabit_seed1","K1","normal","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797811318225
+"serit_kapanmasi_sabit_seed2","K1","normal","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797811528288
+"serit_kapanmasi_sabit_seed3","K1","normal","kuzey_guney_oncelik","yuksek","kuzey ort_kuyruk > 8, 3 ardisik pencere",1797811758213

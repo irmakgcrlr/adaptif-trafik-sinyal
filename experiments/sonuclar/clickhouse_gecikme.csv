@@ -1,0 +1,7 @@
+"kosu_id","uygulama_sayisi","ort_gecikme_ms","p95_gecikme_ms","ort_analiz_ms","ort_uygulama_ms"
+"ani_artis_adaptif_seed1",2,9240,9464,8554,686
+"ani_artis_adaptif_seed2",2,9488,9492,8827,661
+"ani_artis_adaptif_seed3",2,9220,9426,8539,680
+"serit_kapanmasi_adaptif_seed1",9,9269,9793,8695,574
+"serit_kapanmasi_adaptif_seed2",11,9266,9502,8656,610
+"serit_kapanmasi_adaptif_seed3",9,9385,9802,8691,694
