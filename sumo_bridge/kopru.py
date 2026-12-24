@@ -23,10 +23,10 @@ SURE = int(os.getenv("SURE", "3600"))  # simülasyon kaç saniye
 MOD = os.getenv("MOD", "adaptif")  # "sabit" ya da "adaptif"
 
 
-def sumo_baslat():
+def sumo_baslat(ag_dosyasi):
     komut = [
         "sumo",
-        "-n", "sumo/ag/akbelen.net.xml",
+        "-n", ag_dosyasi,
         "-a", "sumo/sinyal_planlari.add.xml,sumo/sensorler.add.xml",
         "-r", f"sumo/senaryolar/{SENARYO}.rou.xml",
         "--seed", os.getenv("SEED", "1"),
@@ -97,7 +97,8 @@ def komutlari_uygula(tuketici, uretici, kavsaklar):
 
 def main():
     with open("config/config.yaml", encoding="utf-8") as f:
-        kavsaklar = yaml.safe_load(f)["kavsaklar"]
+        konfig = yaml.safe_load(f)
+    kavsaklar = konfig["kavsaklar"]
     uretici = KafkaProducer(bootstrap_servers=KAFKA_ADRES)
     tuketici = KafkaConsumer(
         TOPIC_KOMUT,
@@ -105,9 +106,9 @@ def main():
         auto_offset_reset="latest",
         value_deserializer=lambda b: json.loads(b.decode("utf-8")),
     )
-    sumo_baslat()
+    sumo_baslat(konfig["sumo"]["ag_dosyasi"])
     for tls_id in kavsaklar.values():
-      traci.trafficlight.setProgram(tls_id, "normal")
+        traci.trafficlight.setProgram(tls_id, "normal")
     e2_gruplari, _ = sensorleri_grupla()
     onceki = {grup: set() for grup in e2_gruplari}
     adim_suresi = 1.0 / float(os.getenv("HIZ", "1"))
