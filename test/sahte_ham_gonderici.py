@@ -1,7 +1,7 @@
 """
 Sahte trafik verisi gönderici (SUMO olmadan test için).
 
-trafik.ham kanalına, İrem'in SUMO köprüsünün göndereceği formatta
+trafik.ham kanalına, SUMO köprüsünün göndereceği formatta
 sahte ölçümler gönderir. Spark, ClickHouse ve Grafana'yı SUMO hazır
 olmadan denemek için kullanılır.
 

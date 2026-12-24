@@ -1,7 +1,7 @@
-senaryo,mod,ort_bekleme_sn_ort,ort_bekleme_sn_std,ort_zaman_kaybi_sn_ort,ort_zaman_kaybi_sn_std,ort_seyahat_sn_ort,ort_seyahat_sn_std,ort_durus_ort,ort_durus_std,ort_hiz_kmsa_ort,ort_hiz_kmsa_std,throughput_saat_ort,throughput_saat_std,yolda_kalan_ort,yolda_kalan_std
-ani_artis,adaptif,24.707,0.64,49.021,1.101,215.872,1.19,1.54,0.05,38.688,0.118,1546.667,0.577,73.333,0.577
-ani_artis,sabit,51.565,2.469,89.903,3.205,259.974,3.359,3.011,0.153,35.812,0.16,1545.333,1.155,74.667,1.155
-normal,adaptif,20.529,0.134,39.8,0.147,199.832,0.135,1.275,0.004,39.619,0.028,1346.667,0.577,73.333,0.577
-normal,sabit,20.529,0.134,39.8,0.147,199.832,0.135,1.275,0.004,39.619,0.028,1346.667,0.577,73.333,0.577
-serit_kapanmasi,adaptif,41.034,2.182,72.627,2.545,231.408,0.833,2.36,0.072,35.723,0.076,2052.0,8.66,148.0,8.66
-serit_kapanmasi,sabit,106.983,2.907,170.602,1.874,302.88,1.676,6.669,0.261,32.805,0.162,1922.667,1.528,277.333,1.528
+senaryo,mod,ort_bekleme_sn_ort,ort_bekleme_sn_std,ort_zaman_kaybi_sn_ort,ort_zaman_kaybi_sn_std,ort_seyahat_sn_ort,ort_seyahat_sn_std,ort_durus_ort,ort_durus_std,ort_hiz_kmsa_ort,ort_hiz_kmsa_std,throughput_saat_ort,throughput_saat_std,yolda_kalan_ort,yolda_kalan_std,ort_kuyruk_ort,ort_kuyruk_std
+ani_artis,adaptif,24.707,0.64,49.021,1.101,215.872,1.19,1.54,0.05,38.688,0.118,1546.667,0.577,73.333,0.577,3.549,0.049
+ani_artis,sabit,51.565,2.469,89.903,3.205,259.974,3.359,3.011,0.153,35.812,0.16,1545.333,1.155,74.667,1.155,4.962,0.056
+normal,adaptif,20.529,0.134,39.8,0.147,199.832,0.135,1.275,0.004,39.619,0.028,1346.667,0.577,73.333,0.577,2.793,0.018
+normal,sabit,20.529,0.134,39.8,0.147,199.832,0.135,1.275,0.004,39.619,0.028,1346.667,0.577,73.333,0.577,2.793,0.018
+serit_kapanmasi,adaptif,41.034,2.182,72.627,2.545,231.408,0.833,2.36,0.072,35.723,0.076,2052.0,8.66,148.0,8.66,7.639,0.22
+serit_kapanmasi,sabit,106.983,2.907,170.602,1.874,302.88,1.676,6.669,0.261,32.805,0.162,1922.667,1.528,277.333,1.528,7.539,0.099

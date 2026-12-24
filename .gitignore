@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Deneme koşularının çıktıları (asıl 18 deney dosyası _seedN ile biter, onlar yüklenir)
+experiments/sonuclar/*_test*_tripinfo.xml

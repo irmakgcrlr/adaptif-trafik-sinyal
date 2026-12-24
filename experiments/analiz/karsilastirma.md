@@ -13,6 +13,7 @@
 | Ortalama hız | km/sa | 39.62 | 39.62 | +0.0% |
 | Throughput (tamamlanan araç) | araç / saat | 1346.67 | 1346.67 | +0.0% |
 | Simülasyon sonunda yolda kalan | araç | 73.33 | 73.33 | +0.0% |
+| Ortalama kavşak kuyruğu | araç | 2.79 | 2.79 | +0.0% |
 
 ## Yayla dönüşü (ani artış)
 
@@ -25,6 +26,7 @@
 | Ortalama hız | km/sa | 35.81 | 38.69 | +8.0% |
 | Throughput (tamamlanan araç) | araç / saat | 1545.33 | 1546.67 | +0.1% |
 | Simülasyon sonunda yolda kalan | araç | 74.67 | 73.33 | +1.8% |
+| Ortalama kavşak kuyruğu | araç | 4.96 | 3.55 | +28.5% |
 
 ## Şerit kapanması (bayram)
 
@@ -37,4 +39,12 @@
 | Ortalama hız | km/sa | 32.80 | 35.72 | +8.9% |
 | Throughput (tamamlanan araç) | araç / saat | 1922.67 | 2052.00 | +6.7% |
 | Simülasyon sonunda yolda kalan | araç | 277.33 | 148.00 | +46.6% |
+| Ortalama kavşak kuyruğu | araç | 7.54 | 7.64 | -1.3% |
 
+## Plan değişikliği sayısı (adaptif koşular)
+
+| Senaryo | Ortalama plan değişikliği |
+|---|---:|
+| Normal gün | 0.0 |
+| Yayla dönüşü (ani artış) | 2.0 |
+| Şerit kapanması (bayram) | 9.7 |
