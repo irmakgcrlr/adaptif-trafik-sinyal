@@ -6,14 +6,7 @@ Makine öğrenmesi kullanılmaz; kararlar eşik kurallarıyla verilir.
 
 ## Nasıl çalışır?
 
-```mermaid
-flowchart LR
-    SUMO["SUMO + köprü (TraCI)"] -- trafik.ham --> Spark["Spark Structured Streaming"]
-    Spark -- trafik.ozet --> Karar["Karar servisi"]
-    Karar -- sinyal.komut --> SUMO
-    SUMO -. "sinyal.uygulama ve diğer kanallar" .-> CH["ClickHouse"]
-    CH --> Grafana
-```
+![Mimari ve veri akışı şeması](docs/gorseller/mimari.png)
 
 1. **SUMO köprüsü** her simülasyon saniyesinde kuyruk, bekleme, hız ve doluluğu okuyup Kafka'ya yazar.
 2. **Spark** bunları 30 saniyelik kayan pencerelerde özetler. Karar vermez.
@@ -52,6 +45,21 @@ Bütün servisler açılır ve `.env` dosyasında seçili simülasyon kendiliği
 
 Panoda üç kavşağın yoğunluğu, seçili ışık planı, kuyruk, bekleme, hız, plan değişikliklerinin
 zaman çizelgesi ve uçtan uca gecikme görülür. İlk plan değişikliği birkaç dakika içinde gelir.
+
+### Panodan örnek görüntüler
+
+Görüntüler geliştirme sırasındaki örnek bir çalışmadan alınmıştır; deney sonucu değildir.
+
+![Grafana panosu: kavşak yoğunluğu, aktif ışık planları, işlenen kayıt, gecikme ve kuyruk](docs/gorseller/grafana_ust_kisim.png)
+*Örnek çalışma: üç kavşağın anlık durumu ve kuyruk grafiği*
+
+![Grafana panosu: ortalama hız, ortalama bekleme ve ışık planı zaman çizelgesi](docs/gorseller/grafana_plan_zaman_cizelgesi.png)
+*Örnek çalışma: hız, bekleme ve ışık planı zaman çizelgesi*
+
+![Grafana panosu: sinyal plan değişiklikleri ve uçtan uca gecikme](docs/gorseller/grafana_kararlar_gecikme.png)
+*Örnek çalışma: plan değişiklikleri ve uçtan uca gecikme*
+
+### Kontrol ve kapatma
 
 Durumu ve günlükleri görmek için:
 
@@ -125,6 +133,9 @@ Ortalama bekleme süresi (3 seed ortalaması):
 | Ani artış | 51,6 sn | 24,7 sn | %52,1 |
 | Şerit kapanması | 107,0 sn | 41,0 sn | %61,6 |
 
+![Sabit ve adaptif kontrolün bütün metriklerde karşılaştırması](experiments/analiz/grafik_hepsi.png)
+*18 deney koşusunun sonuçları: sabit ve adaptif kontrol, 3 seed ortalaması*
+
 ## Klasör yapısı
 
 ```
@@ -141,7 +152,7 @@ docker/              köprü ve karar servisinin imajı
 experiments/         deney ve analiz betikleri, sonuçlar
 scripts/             harita ve sensör üretme betikleri
 test/                SUMO olmadan deneme için sahte veri gönderici
-docs/                mesaj formatı
+docs/                mesaj formatı ve README görselleri
 ```
 
 ## Başka bir yol ağıyla kullanma
